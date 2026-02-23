@@ -1,25 +1,25 @@
 package service;
 
-import bo.Client;
 import bo.Ligne_Commande;
-import dto.ClientDTO;
 import dto.CommandeDTO;
 import dto.Ligne_CommandeDTO;
 import dto.ProduitDTO;
 
 public class Ligne_CommandeService {
 
+	//cree nouvele ligne de commande
 	public Ligne_CommandeDTO getNewLigne(int q,ProduitDTO p) {
 		Ligne_CommandeDTO ligne = null;
+		//verifie stock
 		if(q<=p.getQtstock()) {
-		ligne=new Ligne_CommandeDTO();
-		ligne.setQuantite(q);
-		ligne.setSous_total(ligne.getQuantite()*p.getPrix());
-		ligne.setProduit(p);
-		
+			ligne=new Ligne_CommandeDTO();
+			ligne.setQuantite(q);
+			ligne.setSous_total(ligne.getQuantite()*p.getPrix());
+			ligne.setProduit(p);
 		}
 		return ligne;	
 	}
+	
 	public Ligne_Commande toLigne(Ligne_CommandeDTO lignedto) {
 		Ligne_Commande ligne=new Ligne_Commande();
 		ligne.setQuantite(lignedto.getQuantite());
@@ -27,6 +27,7 @@ public class Ligne_CommandeService {
 		ligne.setSous_total(lignedto.getSous_total());
 		return ligne;
 	}
+	
 	public boolean exists(ProduitDTO p) {
 		CommandeDTO cmd=new CommandeService().getCommandeDTO();
 		boolean trouve=false;
@@ -36,7 +37,6 @@ public class Ligne_CommandeService {
 			if(l.getProduit().getId()==p.getId())
 			{
 				trouve=true;
-				
 				break;
 			}
 		}

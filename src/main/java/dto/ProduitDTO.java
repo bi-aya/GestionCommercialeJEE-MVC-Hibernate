@@ -2,9 +2,6 @@ package dto;
 
 import java.util.List;
 
-import dto.CommandeDTO;
-
-
 public class ProduitDTO {
 	
 	private int id;

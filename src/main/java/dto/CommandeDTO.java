@@ -4,20 +4,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import dto.ClientDTO;
-import dto.Ligne_CommandeDTO;
-
-
 public class CommandeDTO {
 	
 	private int idcmd;
-
 	private Date datecmd;
-
-	
 	private float total;
-
-	
 	private ClientDTO clientdto;
 
 	
@@ -47,11 +38,6 @@ public class CommandeDTO {
 		this.datecmd = datecmd;
 		
 	}
-
-
-
-
-
 	@Override
 	public String toString() {
 		return "Commande [idcmd=" + idcmd + ", datecmd=" + datecmd + "]";

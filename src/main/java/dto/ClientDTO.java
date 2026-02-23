@@ -1,21 +1,14 @@
 package dto;
 
-
 import java.util.List;
-
-
-
 
 public class ClientDTO {
 	private int id;
 	private String nom;
 	private double capital;
 	private String adresse;
-	
+
 	private List<CommandeDTO> commandes;
-	
-	
-	
 	
 	public int getId() {
 		return id;
